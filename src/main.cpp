@@ -9,9 +9,9 @@
 
 #include "vex.h"
 
-#include "helpers/main_helpers.hpp"
+#include "helpers/helpers.hpp"
 #include "routes/route.hpp"
-#include "helpers/movement_helpers.hpp"
+#include "helpers/motion.hpp"
 
 bool EXIT;
 
@@ -37,10 +37,14 @@ void autonomous(void) {
 }
 
 void usercontrol(void) {
-
-  while (1) {
-
-    wait(20, msec); 
+  EXIT = true;
+  Controller1.ButtonL1.pressed(togglePiston);
+  
+  while (true) {
+    driveControl();
+    liftControl();
+    toggle();
+    wait(20, msec);
   }
 }
 

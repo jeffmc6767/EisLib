@@ -1,5 +1,5 @@
-#ifndef MOVEMENT_HELPERS_H
-#define MOVEMENT_HELPERS_H
+#ifndef MOTION_H
+#define MOTION_H
 
 extern void Zeroing(bool dist, bool HDG);
 
