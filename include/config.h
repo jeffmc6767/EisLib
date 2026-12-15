@@ -13,7 +13,7 @@ extern motor RB;
 
 // Motor Group
 extern motor_group LeftDrive;
-extern motor_group LeftDrive;
+extern motor_group RightDrive;
 
 //  Active Toggle Motors 
 extern motor LAT;

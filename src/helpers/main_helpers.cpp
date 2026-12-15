@@ -1,4 +1,5 @@
 #include "main_helpers.hpp"
+#include "movement_helpers.hpp"
 #include "vex.h"
 
 extern void calibrateGyro();
@@ -69,6 +70,6 @@ void calibrateGyro() {
   Brain.Screen.clearScreen();
   Brain.Screen.setCursor(2, 10);
   Brain.Screen.print("READY");
-  //Zeroing(true,true);
+  Zeroing(true,true);
 }
 

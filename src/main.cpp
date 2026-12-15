@@ -11,6 +11,7 @@
 
 #include "helpers/main_helpers.hpp"
 #include "routes/route.hpp"
+#include "helpers/movement_helpers.hpp"
 
 bool EXIT;
 
