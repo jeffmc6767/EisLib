@@ -32,3 +32,6 @@ extern digital_out Piston;
 
 //  Gyro  
 extern inertial Gyro;
+
+
+void  vexcodeInit( void );
