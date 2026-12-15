@@ -22,9 +22,7 @@ calibrateGyro();
 }
 
 void autonomous(void) {
-
 }
-
 
 void usercontrol(void) {
   while (1) {
