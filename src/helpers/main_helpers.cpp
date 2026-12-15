@@ -13,7 +13,6 @@ static const int BOX_H = 100;
 
 int AutoSelectorVal = 0;
 
-//screen functions
 void DrawSelector() {
   Brain.Screen.clearScreen();
   Brain.Screen.setFont(monoM);
@@ -55,7 +54,6 @@ void SelectorTouched() {
   }
 }
 
-/** @brief Calibrates gyro, zeroes motors and sets lift position */
 void calibrateGyro() {
   Lift.setPosition(0, degrees);  
   Gyro.calibrate();

@@ -10,6 +10,9 @@
 #include "vex.h"
 
 #include "helpers/main_helpers.hpp"
+#include "routes/route.hpp"
+
+bool EXIT;
 
 using namespace vex;
 
@@ -19,12 +22,21 @@ void pre_auton(void) {
   vexcodeInit();
   Piston.set(true);
 calibrateGyro();  
+DrawSelector();                
+Brain.Screen.pressed(SelectorTouched);
 }
 
 void autonomous(void) {
+  switch (AutoSelectorVal) {
+    case 1:  closeSide(); break;
+    case 2:  farSide();   break;
+    case 3:  progSkills();  break;
+    default: return;
+  }
 }
 
 void usercontrol(void) {
+
   while (1) {
 
     wait(20, msec); 
