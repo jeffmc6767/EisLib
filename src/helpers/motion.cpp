@@ -16,29 +16,29 @@ void Zeroing(bool dist, bool HDG)
 
 void Move(int left, int right)
 {
-LeftDrive.setMaxTorque(100,percent);
-RightDrive.setMaxTorque(100,percent);
+  LeftDrive.setMaxTorque(100,percent);
+  RightDrive.setMaxTorque(100,percent);
 
-LeftDrive.spin(forward,(double)left/100.0*11,volt);
-RightDrive.spin(forward,(double)right/100.0*11,volt);
+  LeftDrive.spin(forward,(double)left/100.0*11,volt);
+  RightDrive.spin(forward,(double)right/100.0*11,volt);
 }
 
 void Brake()
 {
-LeftDrive.setStopping(brake);
-RightDrive.setStopping(brake);
+  LeftDrive.setStopping(brake);
+  RightDrive.setStopping(brake);
 
-LeftDrive.stop();
-RightDrive.stop();
+  LeftDrive.stop();
+  RightDrive.stop();
 }
 
 void Coast()
 {
-LeftDrive.setStopping(coast);
-RightDrive.setStopping(coast);
+  LeftDrive.setStopping(coast);
+  RightDrive.setStopping(coast);
 
-LeftDrive.stop();
-RightDrive.stop();
+  LeftDrive.stop();
+  RightDrive.stop();
 }
 
 
