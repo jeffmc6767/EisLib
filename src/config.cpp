@@ -34,5 +34,7 @@ digital_out Piston = digital_out(Brain.ThreeWirePort.A);
 
 inertial Gyro = inertial(PORT15);
 
+bool RemoteControlCodeEnabled = true;
+
 void vexcodeInit( void ) {
 }
