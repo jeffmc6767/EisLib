@@ -13,10 +13,8 @@ using namespace vex;
 const double wheelDiam = 2.75;
 const double wtm = 48.0/36;
 
-double dist(double degreesTravelled) { //distance travelled
-    std::cout << "gear ratio " << wtm << M_PI*wheelDiam << std::endl;
-    std::cout << degreesTravelled * wtm / 360 * (M_PI*wheelDiam) << std::endl;
-    return fabs(degreesTravelled * wtm / 360 * (M_PI*wheelDiam));
+double dist(double degT) { 
+    return fabs(degT * wtm / 360.0 * (M_PI * wheelDiam));
 }
 
 Chassis ChassisUpdate()
@@ -84,6 +82,53 @@ void MovePID(PIDDataSet KVals, PIDDataSet Dvals, int Speed, double dist, double 
   if (brake) { Brake(); wait(80, msec); }
   else Coast();
 }
-void turnPid() {
-    
+void TurnPID(PIDDataSet KVals, double targetAngle, double maxSpeed, double timeout, bool brake) {
+  Chassis s = ChassisUpdate();
+  double prevErr = wrap180(targetAngle - s.HDG);
+  double iTerm = 0.0;
+  double prevT = 0.0;
+  double settleTime = 0.0;
+
+  timer t;
+
+  while (true) {
+    s = ChassisUpdate();
+    double now = t.value();
+    if (now > timeout) break;
+
+    double dt = fmax(now - prevT, 0.01);
+    prevT = now;
+
+    double err = wrap180(targetAngle - s.HDG);
+
+    if (fabs(err) <= 1.5) {
+      settleTime += dt;
+      if (settleTime >= 0.1) break;
+    } else {
+      settleTime = 0.0;
+    }
+
+    if (fabs(err) < 15.0) {
+      iTerm += KVals.ki * err * dt;
+      iTerm = fmax(-20.0, fmin(20.0, iTerm));
+    } else {
+      iTerm = 0.0;
+    }
+
+    double dTerm = KVals.kd * (err - prevErr) / dt;
+    prevErr = err;
+
+    double out = KVals.kp * err + iTerm + dTerm;
+    out = fmax(-fabs(maxSpeed), fmin(fabs(maxSpeed), out));
+
+    Move(out, -out);
+    wait(20, msec);
+  }
+
+  if (brake) {
+    Brake();
+    wait(80, msec);
+  } else {
+    Coast();
+  }
 }
