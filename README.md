@@ -123,5 +123,7 @@ WARNING!! This is an unfinished project and a work in progress. As of right now 
 
 ## License
 
-No license has been added to this repository. All rights remain with the repository owner unless a license is explicitly added.
+## License
+
+This project is licensed under the [MIT License](LICENSE).
 
