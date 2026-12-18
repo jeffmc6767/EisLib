@@ -82,7 +82,7 @@ void MovePID(PIDDataSet KVals, PIDDataSet Dvals, int Speed, double dist, double 
   if (brake) { Brake(); wait(80, msec); }
   else Coast();
 }
-void TurnPID(PIDDataSet KVals, double targetAngle, double maxSpeed, double timeout, bool brake) {
+void turnPID(PIDDataSet KVals, double targetAngle, double maxSpeed, double timeout, bool brake) {
   Chassis s = ChassisUpdate();
   double prevErr = wrap180(targetAngle - s.HDG);
   double iTerm = 0.0;
