@@ -16,8 +16,7 @@ struct PIDDataSet{
 };
 
 extern void MovePID(PIDDataSet KVals, PIDDataSet Dvals, int Speed, double dist, double AccT, double ABSHDG, bool brake, double time);
-extern void turnPID(PIDDataSet KVals, double targetAngle, double maxSpeed, double timeout, bool brake);
+extern void TurnPID(PIDDataSet KVals, double targetAngle, double maxSpeed, double timeout, bool brake);
 
-extern void movePid();
-extern void turnPid();
+
 #endif
